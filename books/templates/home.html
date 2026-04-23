@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="panel hero">
+    <p class="eyebrow">Curated Shelf</p>
+    <h1>Discover, track, and review books in one calm workspace.</h1>
+    <p class="subtext">Browse titles, open details, and manage your own reading list.</p>
+</section>
+
+<section class="panel">
+    <div class="section-header">
+        <h2>All Books</h2>
+        <span class="count-pill">{{ books|length }} title{{ books|length|pluralize }}</span>
+    </div>
+
+    {% if books %}
+    <div class="book-grid">
+        {% for book in books %}
+        <article class="book-card">
+            <p class="book-year">{{ book.year }}</p>
+            <h3>{{ book.title }}</h3>
+            <p class="book-meta">{{ book.author }}</p>
+            <p class="book-rating">Rating: {{ book.rating }}/5</p>
+            <a class="btn btn-secondary" href="{% url 'book_detail' book.id %}">View Details</a>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>No books yet.</p>
+        {% if user.is_authenticated %}
+        <a class="btn" href="{% url 'add_book' %}">Add Your First Book</a>
+        {% else %}
+        <a class="btn" href="{% url 'login' %}">Login to Add Books</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

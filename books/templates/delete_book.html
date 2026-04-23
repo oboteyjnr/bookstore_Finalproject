@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="panel form-panel danger-panel">
+    <p class="eyebrow">Delete Book</p>
+    <h2>Delete "{{ book.title }}"?</h2>
+    <p class="subtext">This action cannot be undone.</p>
+    <form method="post" class="styled-form">
+        {% csrf_token %}
+        <div class="action-row">
+            <button type="submit" class="btn btn-danger">Confirm Delete</button>
+            <a class="btn btn-secondary" href="{% url 'book_detail' book.id %}">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}
